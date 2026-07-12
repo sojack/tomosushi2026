@@ -1,54 +1,52 @@
 .galleryPage {
-  background-color: var(--color-background);
-  padding-top: 60px;
+  background-color: var(--tomo-washi);
   min-height: 100vh;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-4);
 }
 
-.header {
-  background-color: var(--color-bar);
-  padding: var(--space-12) var(--space-6);
-  text-align: center;
-}
-
-.headerContent h1 {
-  color: var(--color-white);
-  font-size: var(--text-4xl);
-  margin: 0 0 var(--space-2);
-}
-
-.headerContent p {
-  color: var(--color-grey);
+.locationLabel {
   font-size: var(--text-lg);
-  margin: 0;
+  color: var(--tomo-ink-soft);
+  margin: 0 0 var(--space-8);
 }
 
 .gallerySection {
   padding: var(--space-12) 0;
+  background-color: var(--tomo-washi-deep);
 }
 
 .container {
   max-width: var(--container-xl);
   margin: 0 auto;
-  padding: 0 var(--space-6);
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
 }
 
 .intro {
   text-align: center;
-  max-width: 600px;
-  margin: 0 auto var(--space-12);
+  max-width: 42em;
+  margin: 0 auto var(--space-10);
   font-size: var(--text-lg);
-  line-height: 1.8;
+  line-height: 1.7;
+  color: var(--tomo-ink-soft);
 }
 
 .instagramLink {
   text-align: center;
-  margin-bottom: var(--space-8);
+  max-width: 42em;
+  margin: 0 auto var(--space-10);
   padding: var(--space-4);
   background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
+  border: 1px solid rgba(28, 26, 23, 0.12);
+  border-radius: var(--radius-md);
 }
 
 .instagramLink a {
-  color: var(--color-primary);
+  color: var(--tomo-vermilion-text);
   font-weight: var(--font-semibold);
+}
+
+.instagramLink a:hover,
+.instagramLink a:focus-visible {
+  color: var(--tomo-ink);
 }

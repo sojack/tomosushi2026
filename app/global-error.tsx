@@ -14,8 +14,8 @@ export default function GlobalError({
           alignItems: 'center',
           justifyContent: 'center',
           minHeight: '100vh',
-          fontFamily: 'system-ui, sans-serif',
-          backgroundColor: '#efefef',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+          backgroundColor: '#F6F1E5',
           margin: 0,
           padding: '24px',
         }}
@@ -23,21 +23,27 @@ export default function GlobalError({
         <div style={{ textAlign: 'center', maxWidth: '480px' }}>
           <h1
             style={{
+              fontFamily: 'Georgia, "Times New Roman", serif',
               fontSize: '1.875rem',
-              color: '#d32f2f',
+              fontWeight: 500,
+              color: '#1C1A17',
               marginBottom: '16px',
             }}
           >
             Something went wrong
           </h1>
-          <p style={{ color: '#666', marginBottom: '32px' }}>
-            We&apos;re sorry, a critical error occurred. Please try again.
+          <p style={{ color: '#55503F', marginBottom: '32px' }}>
+            We’re sorry, a critical error occurred. Please try again.
           </p>
           <button
             onClick={reset}
             style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              minHeight: '44px',
               padding: '12px 24px',
-              backgroundColor: '#d32f2f',
+              backgroundColor: '#C9342A',
               color: '#fff',
               border: 'none',
               borderRadius: '8px',

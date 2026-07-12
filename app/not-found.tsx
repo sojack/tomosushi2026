@@ -9,15 +9,16 @@ export default function NotFound() {
       <Header />
       <main id="main-content" className={styles.page}>
         <div className={styles.content}>
-          <h1 className={styles.code}>404</h1>
-          <h2 className={styles.title}>Page Not Found</h2>
+          <span className={`hanko ${styles.hankoLarge}`} aria-hidden="true">
+            友
+          </span>
+          <h1 className={styles.title}>Page not found</h1>
           <p className={styles.message}>
-            Sorry, the page you&apos;re looking for doesn&apos;t exist or has
-            been moved.
+            Sorry, the page you’re looking for doesn’t exist or has moved.
           </p>
           <div className={styles.actions}>
             <Link href="/" className={styles.primaryLink}>
-              Go Home
+              Back home
             </Link>
             <Link href="/richmond-hill/menu" className={styles.secondaryLink}>
               View Menu

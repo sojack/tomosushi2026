@@ -4,7 +4,7 @@
   justify-content: center;
   min-height: 100vh;
   padding: var(--space-6);
-  background-color: var(--color-background);
+  background-color: var(--tomo-washi);
 }
 
 .content {
@@ -12,21 +12,20 @@
   max-width: 480px;
 }
 
-.code {
-  font-size: 6rem;
-  font-weight: var(--font-bold);
-  color: var(--color-primary);
-  line-height: 1;
-  margin: 0 0 var(--space-2);
+.hankoLarge {
+  width: 5rem;
+  height: 5rem;
+  font-size: 2.5rem;
+  margin: 0 auto var(--space-6);
 }
 
 .title {
-  font-size: var(--text-2xl);
+  font-size: var(--text-4xl);
   margin: 0 0 var(--space-4);
 }
 
 .message {
-  color: var(--color-text-light);
+  color: var(--tomo-ink-soft);
   margin: 0 0 var(--space-8);
 }
 
@@ -37,32 +36,42 @@
   flex-wrap: wrap;
 }
 
-.primaryLink {
-  display: inline-block;
-  padding: var(--space-3) var(--space-6);
-  background-color: var(--color-primary);
-  color: var(--color-white);
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.8rem 1.6rem;
   border-radius: var(--radius-md);
-  font-weight: var(--font-semibold);
-  transition: background-color var(--transition-fast);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.primaryLink:hover {
-  background-color: var(--color-primary-dark);
-  color: var(--color-white);
+.primaryLink {
+  background: var(--tomo-vermilion);
+  color: #fff;
+  border: 2px solid var(--tomo-vermilion);
+}
+
+.primaryLink:hover,
+.primaryLink:focus-visible {
+  background: var(--tomo-vermilion-text);
+  border-color: var(--tomo-vermilion-text);
+  color: #fff;
 }
 
 .secondaryLink {
-  display: inline-block;
-  padding: var(--space-3) var(--space-6);
-  border: 2px solid var(--color-primary);
-  color: var(--color-primary);
-  border-radius: var(--radius-md);
-  font-weight: var(--font-semibold);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  background: transparent;
+  color: var(--tomo-indigo);
+  border: 2px solid var(--tomo-indigo);
 }
 
-.secondaryLink:hover {
-  background-color: var(--color-primary);
-  color: var(--color-white);
+.secondaryLink:hover,
+.secondaryLink:focus-visible {
+  background: var(--tomo-indigo);
+  color: var(--tomo-washi);
 }

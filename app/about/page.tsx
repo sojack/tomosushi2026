@@ -23,30 +23,29 @@ export default function AboutPage() {
       ]} />
       <Header />
       <main id="main-content" className={styles.aboutPage}>
-        <header className={styles.header}>
-          <div className={styles.headerContent}>
+        <div className={styles.container}>
+          <div className="section-head">
+            <span className="hanko" aria-hidden="true">友</span>
             <h1>About Tomo Sushi</h1>
           </div>
-        </header>
+        </div>
 
         <section className={styles.storySection}>
           <div className={styles.container}>
             <div className={styles.storyContent}>
               <h2>Our Story</h2>
-              <p>
-                &ldquo;Tomo&rdquo; in Japanese means &ldquo;Friend&rdquo;. We
-                wish to create a warm and friendly atmosphere, and we believe
-                that you will create very special moments of your life with your
-                companions.
+              <p className={styles.lead}>
+                “Tomo” in Japanese means “Friend”. We wish to create a warm
+                and friendly atmosphere, and we believe that you will create
+                very special moments of your life with your companions.
               </p>
               <p>
                 We take pride in providing superior quality foods and services
                 to every guest, every time. That is how we have been the best
                 restaurant in casual dining now and will be for generations.
               </p>
-              <blockquote>
-                &ldquo;There&apos;s no sincerer love than the love of
-                food.&rdquo;
+              <blockquote className={styles.quote}>
+                “There’s no sincerer love than the love of food.”
                 <cite>— George Bernard Shaw</cite>
               </blockquote>
             </div>
@@ -99,7 +98,7 @@ export default function AboutPage() {
                 alt="Halal Certified"
                 width={100}
                 height={100}
-                className={styles.halalLogo}
+                className={`${styles.halalLogo} frame`}
               />
               <div>
                 <h2>Halal Options</h2>

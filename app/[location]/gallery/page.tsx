@@ -51,12 +51,13 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
       { name: 'Gallery', href: `/${location.id}/gallery` },
     ]} />
     <main id="main-content" className={styles.galleryPage}>
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
+      <div className={styles.container}>
+        <div className="section-head">
+          <span className="hanko" aria-hidden="true">景</span>
           <h1>Gallery</h1>
-          <p>{location.name} Location</p>
         </div>
-      </header>
+        <p className={styles.locationLabel}>{location.name} Location</p>
+      </div>
 
       <section className={styles.gallerySection}>
         <div className={styles.container}>
