@@ -22,7 +22,7 @@
   margin-bottom: var(--space-6);
 }
 
-.storyContent p {
+.storyContent p:not(.lead) {
   max-width: 42em;
   margin: 0 auto var(--space-6);
   line-height: 1.75;
@@ -31,6 +31,8 @@
 
 .lead {
   max-width: 44em;
+  margin: 0 auto var(--space-6);
+  line-height: 1.75;
   font-size: var(--text-lg);
   color: var(--tomo-ink-soft);
 }
