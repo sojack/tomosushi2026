@@ -15,6 +15,9 @@
   --tomo-gold: #B08D46;           /* ornament only - never text */
   --tomo-gold-text: #7A5F26;      /* prices */
 
+  /* Decorative Motifs */
+  --tomo-kin-dash: repeating-linear-gradient(90deg, var(--tomo-gold) 0 14px, transparent 14px 22px);
+
   /* Semantic Colors */
   --color-primary: var(--tomo-vermilion);
   --color-primary-dark: var(--tomo-vermilion-text);

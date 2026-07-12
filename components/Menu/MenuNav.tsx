@@ -38,7 +38,8 @@ export default function MenuNav({ categories }: MenuNavProps) {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
     }
   };
 
