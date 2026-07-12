@@ -33,7 +33,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
         {images.map((image, index) => (
           <button
             key={image.id}
-            className={styles.galleryItem}
+            className={`${styles.galleryItem} frame`}
             onClick={() => setSelectedIndex(index)}
             aria-label={`View ${image.alt}`}
           >

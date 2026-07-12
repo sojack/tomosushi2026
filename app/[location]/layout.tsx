@@ -29,7 +29,7 @@ export default async function LocationLayout({
   return (
     <>
       <RestaurantStructuredData location={location} />
-      <Header location={location} variant="transparent" />
+      <Header location={location} />
       {children}
       <Footer />
     </>

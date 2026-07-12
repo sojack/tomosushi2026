@@ -1,35 +1,24 @@
 .contactPage {
-  background-color: var(--color-background);
-  padding-top: 60px;
+  background-color: var(--tomo-washi);
   min-height: 100vh;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-4);
 }
 
-.header {
-  background-color: var(--color-bar);
-  padding: var(--space-12) var(--space-6);
-  text-align: center;
-}
-
-.headerContent h1 {
-  color: var(--color-white);
-  font-size: var(--text-4xl);
-  margin: 0 0 var(--space-2);
-}
-
-.headerContent p {
-  color: var(--color-grey);
+.locationLabel {
   font-size: var(--text-lg);
-  margin: 0;
+  color: var(--tomo-ink-soft);
+  margin: 0 0 var(--space-8);
 }
 
 .contactSection {
-  padding: var(--space-12) 0;
+  padding-bottom: var(--space-12);
 }
 
 .container {
   max-width: var(--container-xl);
   margin: 0 auto;
-  padding: 0 var(--space-6);
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
 }
 
 .contactGrid {
@@ -61,48 +50,63 @@
 }
 
 .infoCard {
-  background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-md);
+  background: var(--color-surface);
+  border: 1px solid rgba(28, 26, 23, 0.12);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
 }
 
 .infoCard h2 {
   font-size: var(--text-lg);
-  color: var(--color-primary);
+  color: var(--tomo-indigo);
   margin: 0 0 var(--space-3);
 }
 
 .infoCard address {
   font-style: normal;
   line-height: 1.6;
+  color: var(--tomo-ink-soft);
 }
 
 .directionsLink {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   margin-top: var(--space-3);
-  color: var(--color-primary);
-  font-weight: var(--font-semibold);
+  padding: 0 var(--space-4);
+  color: var(--tomo-indigo);
+  border: 2px solid var(--tomo-indigo);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.directionsLink:hover {
-  color: var(--color-primary-dark);
+.directionsLink:hover,
+.directionsLink:focus-visible {
+  background-color: var(--tomo-indigo);
+  color: var(--tomo-washi);
 }
 
 .phoneLink {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--text-xl);
   font-weight: var(--font-bold);
-  color: var(--color-text);
+  color: var(--tomo-vermilion-text);
 }
 
-.phoneLink:hover {
-  color: var(--color-primary);
+.phoneLink:hover,
+.phoneLink:focus-visible {
+  color: var(--tomo-ink);
 }
 
 .phoneNote {
   font-size: var(--text-sm);
-  color: var(--color-text-light);
+  color: var(--tomo-ink-soft);
   margin: var(--space-2) 0 0;
 }
 
@@ -114,7 +118,7 @@
   display: flex;
   justify-content: space-between;
   padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--color-grey);
+  border-bottom: 1px solid rgba(28, 26, 23, 0.12);
 }
 
 .hoursRow:last-child {
@@ -123,42 +127,51 @@
 
 .hoursRow dt {
   font-weight: var(--font-medium);
+  color: var(--tomo-ink);
 }
 
 .hoursRow dd {
   margin: 0;
-  color: var(--color-text-light);
+  color: var(--tomo-ink-soft);
 }
 
 .emailLink {
-  color: var(--color-primary);
+  color: var(--tomo-vermilion-text);
   font-weight: var(--font-medium);
 }
 
-.emailLink:hover {
-  color: var(--color-primary-dark);
+.emailLink:hover,
+.emailLink:focus-visible {
+  color: var(--tomo-ink);
 }
 
 .orderButton {
-  display: inline-block;
-  padding: var(--space-3) var(--space-6);
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.8rem 1.6rem;
+  background-color: var(--tomo-vermilion);
+  color: #fff;
+  border: 2px solid var(--tomo-vermilion);
   border-radius: var(--radius-md);
-  font-weight: var(--font-semibold);
-  transition: background-color var(--transition-fast);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.orderButton:hover {
-  background-color: var(--color-primary-dark);
-  color: var(--color-white);
+.orderButton:hover,
+.orderButton:focus-visible {
+  background-color: var(--tomo-vermilion-text);
+  border-color: var(--tomo-vermilion-text);
+  color: #fff;
 }
 
 .mapContainer {
   min-height: 400px;
-  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
 }
 
 .mapPlaceholder {
@@ -179,46 +192,54 @@
   align-items: center;
   justify-content: center;
   min-height: 400px;
-  background-color: var(--color-surface);
+  background-color: var(--tomo-washi-deep);
   text-align: center;
   padding: var(--space-8);
 }
 
 .mapFallback p {
   font-size: var(--text-lg);
+  color: var(--tomo-ink-soft);
   margin: 0 0 var(--space-4);
 }
 
 .mapFallbackLink {
-  display: inline-block;
-  padding: var(--space-3) var(--space-6);
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.8rem 1.6rem;
+  background-color: var(--tomo-vermilion);
+  color: #fff;
   border-radius: var(--radius-md);
-  font-weight: var(--font-semibold);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   transition: background-color var(--transition-fast);
 }
 
-.mapFallbackLink:hover {
-  background-color: var(--color-primary-dark);
-  color: var(--color-white);
+.mapFallbackLink:hover,
+.mapFallbackLink:focus-visible {
+  background-color: var(--tomo-vermilion-text);
 }
 
 .paymentInfo {
   margin-top: var(--space-12);
   text-align: center;
   background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
+  border: 1px solid rgba(28, 26, 23, 0.12);
+  border-radius: var(--radius-md);
   padding: var(--space-8);
-  box-shadow: var(--shadow-md);
 }
 
 .paymentInfo h2 {
   font-size: var(--text-xl);
+  color: var(--tomo-indigo);
   margin: 0 0 var(--space-3);
 }
 
 .paymentInfo p {
   margin: 0;
-  color: var(--color-text-light);
+  color: var(--tomo-ink-soft);
 }

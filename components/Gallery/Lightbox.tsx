@@ -79,15 +79,6 @@ export function Lightbox({
       aria-label={`Image: ${alt}`}
       onClick={onClose}
     >
-      <button
-        ref={closeButtonRef}
-        className={styles.closeButton}
-        onClick={onClose}
-        aria-label="Close lightbox"
-      >
-        &times;
-      </button>
-
       {hasPrev && (
         <button
           className={`${styles.navButton} ${styles.prevButton}`}
@@ -101,16 +92,29 @@ export function Lightbox({
         </button>
       )}
 
-      <div className={styles.imageContainer} onClick={(e) => e.stopPropagation()}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          className={styles.image}
-          sizes="90vw"
-          priority
-        />
-      </div>
+      <figure className={styles.frame} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.imageContainer}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            className={styles.image}
+            sizes="90vw"
+            priority
+          />
+        </div>
+        <figcaption className={styles.caption}>
+          <span className={styles.captionText} aria-live="polite">{alt}</span>
+          <button
+            ref={closeButtonRef}
+            className={styles.closeButton}
+            onClick={onClose}
+            aria-label="Close lightbox"
+          >
+            Close
+          </button>
+        </figcaption>
+      </figure>
 
       {hasNext && (
         <button
@@ -124,8 +128,6 @@ export function Lightbox({
           &#8250;
         </button>
       )}
-
-      <p className={styles.caption} aria-live="polite">{alt}</p>
     </div>
   );
 }

@@ -39,21 +39,28 @@ export function MultiPrice({ prices, layout = 'vertical' }: MultiPriceProps) {
   }
 
   return (
-    <div className={`${styles.multiPrice} ${styles[layout]}`}>
-      {prices.map((option, index) => (
-        <div key={index} className={styles.priceOption}>
-          {option.size && (
-            <span className={styles.sizeLabel}>{option.size}</span>
-          )}
-          {option.description && (
-            <span className={styles.optionDescription}>{option.description}</span>
-          )}
-          {option.pieces && (
-            <span className={styles.pieces}>{option.pieces}</span>
-          )}
-          <span className={styles.price}>${fmt(option.price)}</span>
-        </div>
-      ))}
+    <div className={styles.subRows}>
+      {prices.map((option, index) => {
+        const label = option.size || option.description || '';
+        const showDesc = Boolean(option.description && option.size);
+        return (
+          <div key={index} className={styles.subItem}>
+            <div className={styles.subRow}>
+              <span className={styles.subLabel}>
+                {label}
+                {option.pieces && (
+                  <span className={styles.subPieces}> · {option.pieces}</span>
+                )}
+              </span>
+              <span className={styles.subLeader} aria-hidden="true" />
+              <span className={`${styles.price} ${styles.small}`}>
+                ${fmt(option.price)}
+              </span>
+            </div>
+            {showDesc && <p className={styles.subDesc}>{option.description}</p>}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -64,11 +71,16 @@ interface ProteinPriceProps {
 
 export function ProteinPrice({ prices }: ProteinPriceProps) {
   return (
-    <div className={styles.proteinPrice}>
+    <div className={styles.subRows}>
       {prices.map((option, index) => (
-        <div key={index} className={styles.proteinOption}>
-          <span className={styles.proteinLabel}>{option.protein}</span>
-          <span className={styles.price}>${fmt(option.price)}</span>
+        <div key={index} className={styles.subRow}>
+          <span className={`${styles.subLabel} ${styles.protein}`}>
+            {option.protein}
+          </span>
+          <span className={styles.subLeader} aria-hidden="true" />
+          <span className={`${styles.price} ${styles.small}`}>
+            ${fmt(option.price)}
+          </span>
         </div>
       ))}
     </div>
@@ -82,14 +94,16 @@ interface AlaCartePriceProps {
 
 export function AlaCartePrice({ sushiPrice, sashimiPrice }: AlaCartePriceProps) {
   return (
-    <div className={styles.alaCartePrice}>
-      <div className={styles.priceRow}>
-        <span className={styles.typeLabel}>sushi</span>
-        <span className={styles.price}>${fmt(sushiPrice)}</span>
+    <div className={styles.subRows}>
+      <div className={styles.subRow}>
+        <span className={styles.subLabel}>Sushi (2 pcs)</span>
+        <span className={styles.subLeader} aria-hidden="true" />
+        <span className={`${styles.price} ${styles.small}`}>${fmt(sushiPrice)}</span>
       </div>
-      <div className={styles.priceRow}>
-        <span className={styles.typeLabel}>sashimi</span>
-        <span className={styles.price}>${fmt(sashimiPrice)}</span>
+      <div className={styles.subRow}>
+        <span className={styles.subLabel}>Sashimi (3 pcs)</span>
+        <span className={styles.subLeader} aria-hidden="true" />
+        <span className={`${styles.price} ${styles.small}`}>${fmt(sashimiPrice)}</span>
       </div>
     </div>
   );

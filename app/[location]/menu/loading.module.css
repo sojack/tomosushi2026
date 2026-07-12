@@ -1,16 +1,15 @@
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
 .menuPage {
-  background-color: var(--color-background);
-  padding-top: 60px;
+  background-color: var(--tomo-washi);
   min-height: 100vh;
 }
 
 .header {
-  background-color: var(--color-bar);
+  background-color: var(--tomo-indigo);
   padding: var(--space-12) var(--space-6);
   text-align: center;
 }
@@ -25,118 +24,97 @@
 .skeletonTitle {
   width: 120px;
   height: 36px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(90deg, #444 25%, #555 50%, #444 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+  background-color: rgba(246, 241, 229, 0.28);
+  animation: pulse 1.6s ease-in-out infinite;
 }
 
 .skeletonSubtitle {
   width: 180px;
   height: 20px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(90deg, #444 25%, #555 50%, #444 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+  background-color: rgba(246, 241, 229, 0.2);
+  animation: pulse 1.6s ease-in-out infinite;
 }
 
 .navSkeleton {
   display: flex;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-grey);
+  padding: var(--space-4);
+  background-color: var(--tomo-washi);
+  border-bottom: 1px solid rgba(35, 48, 71, 0.16);
   overflow: hidden;
   justify-content: center;
 }
 
 .skeletonNavItem {
-  width: 80px;
-  height: 32px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(90deg, var(--color-grey) 25%, #e8e8e8 50%, var(--color-grey) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  width: 88px;
+  height: 44px;
+  border-radius: 3px;
+  background-color: var(--tomo-washi-deep);
+  animation: pulse 1.6s ease-in-out infinite;
   flex-shrink: 0;
 }
 
 .container {
-  max-width: var(--container-xl);
+  max-width: var(--container-lg);
   margin: 0 auto;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-6);
 }
 
 .sectionSkeleton {
-  padding: var(--space-8) 0;
+  padding: var(--space-10) 0;
 }
 
 .skeletonSectionTitle {
-  width: 200px;
-  height: 40px;
-  margin: 0 auto var(--space-6);
-  border-radius: var(--radius-md);
-  background: linear-gradient(90deg, var(--color-grey) 25%, #e8e8e8 50%, var(--color-grey) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  width: 220px;
+  height: 32px;
+  margin: 0 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  background-color: var(--tomo-washi-deep);
+  animation: pulse 1.6s ease-in-out infinite;
 }
 
-.itemGrid {
-  display: grid;
-  gap: var(--space-4);
-}
-
-@media (min-width: 640px) {
-  .itemGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.skeletonCard {
-  background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.skeletonImage {
-  aspect-ratio: 4/3;
-  background: linear-gradient(90deg, var(--color-grey) 25%, #e8e8e8 50%, var(--color-grey) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-
-.skeletonCardContent {
-  padding: var(--space-4);
+.rows {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
 }
 
-.skeletonLine {
-  width: 70%;
-  height: 18px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--color-grey) 25%, #e8e8e8 50%, var(--color-grey) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+.skeletonRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid rgba(35, 48, 71, 0.16);
+  max-width: 42em;
 }
 
-.skeletonLineShort {
-  width: 90%;
-  height: 14px;
+.skeletonName {
+  grid-column: 1;
+  width: 45%;
+  height: 16px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--color-grey) 25%, #e8e8e8 50%, var(--color-grey) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  background-color: var(--tomo-washi-deep);
+  animation: pulse 1.6s ease-in-out infinite;
 }
 
 .skeletonPrice {
-  width: 50px;
-  height: 18px;
+  grid-column: 2;
+  grid-row: 1;
+  width: 40px;
+  height: 16px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--color-grey) 25%, #e8e8e8 50%, var(--color-grey) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  background-color: var(--tomo-washi-deep);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.skeletonDesc {
+  grid-column: 1 / -1;
+  width: 80%;
+  height: 13px;
+  border-radius: var(--radius-sm);
+  background-color: var(--tomo-washi-deep);
+  animation: pulse 1.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -144,10 +122,9 @@
   .skeletonSubtitle,
   .skeletonNavItem,
   .skeletonSectionTitle,
-  .skeletonImage,
-  .skeletonLine,
-  .skeletonLineShort,
-  .skeletonPrice {
+  .skeletonName,
+  .skeletonPrice,
+  .skeletonDesc {
     animation: none;
   }
 }

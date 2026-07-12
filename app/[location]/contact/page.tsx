@@ -50,12 +50,13 @@ export default async function ContactPage({ params }: ContactPageProps) {
       { name: 'Contact', href: `/${location.id}/contact` },
     ]} />
     <main id="main-content" className={styles.contactPage}>
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
+      <div className={styles.container}>
+        <div className="section-head">
+          <span className="hanko" aria-hidden="true">連</span>
           <h1>Contact Us</h1>
-          <p>{location.name} Location</p>
         </div>
-      </header>
+        <p className={styles.locationLabel}>{location.name} Location</p>
+      </div>
 
       <section className={styles.contactSection}>
         <div className={styles.container}>
@@ -132,7 +133,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
               </div>
             </div>
 
-            <div className={styles.mapContainer}>
+            <div className={`${styles.mapContainer} frame`}>
               <div className={styles.mapPlaceholder}>
                 {location.mapEmbedUrl ? (
                   <iframe

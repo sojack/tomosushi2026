@@ -12,15 +12,15 @@ export default function MenuItemList({ items }: MenuItemListProps) {
     <ul className={styles.list}>
       {items.map((item) => (
         <li key={item.id} className={styles.item}>
-          <span className={styles.name}>
-            {item.name}
-            <DietaryIcons flags={item.dietary} />
-          </span>
-          <span className={styles.description}>{item.description}</span>
+          <h3 className={styles.name}>{item.name}</h3>
+          {item.description && (
+            <p className={styles.description}>{item.description}</p>
+          )}
           <AlaCartePrice
             sushiPrice={item.sushiPrice}
             sashimiPrice={item.sashimiPrice}
           />
+          <DietaryIcons flags={item.dietary} />
         </li>
       ))}
     </ul>
