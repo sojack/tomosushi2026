@@ -1,18 +1,18 @@
 .header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: var(--z-fixed);
+  z-index: var(--z-sticky);
+  color: var(--tomo-washi);
   transition: background-color var(--transition-base);
 }
 
 .solid {
-  background-color: var(--color-bar);
+  background: var(--tomo-indigo);
 }
 
 .transparent {
-  background-color: rgba(0, 0, 0, 0.45);
+  /* var(--tomo-indigo) at partial opacity, for use over hero imagery */
+  background: rgba(35, 48, 71, 0.62);
 }
 
 .container {
@@ -21,7 +21,7 @@
   justify-content: space-between;
   max-width: var(--container-xl);
   margin: 0 auto;
-  padding: var(--space-4) var(--space-6);
+  padding: var(--space-4) clamp(1.25rem, 5vw, 4rem);
 }
 
 .logo {
@@ -30,7 +30,7 @@
 }
 
 .logo img {
-  height: 40px;
+  height: 35px;
   width: auto;
 }
 
@@ -47,33 +47,57 @@
 }
 
 .navLink {
-  color: var(--color-white);
-  font-family: var(--font-heading);
-  font-weight: var(--font-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  color: var(--tomo-washi);
+  font-family: var(--font-body);
+  font-weight: var(--font-semibold);
   text-transform: uppercase;
-  font-size: var(--text-sm);
-  letter-spacing: 0.05em;
-  transition: color var(--transition-fast);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
 }
 
-.navLink:hover {
-  color: var(--color-primary-light);
+.navLink:hover,
+.navLink:focus-visible {
+  color: var(--tomo-washi);
+  text-decoration: underline;
+  text-decoration-color: var(--tomo-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.navLinkActive {
+  color: var(--tomo-washi);
+  text-decoration: underline;
+  text-decoration-color: var(--tomo-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .orderButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: var(--space-2) var(--space-4);
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  background-color: var(--tomo-vermilion);
+  color: var(--tomo-washi);
   border-radius: var(--radius-md);
+  font-family: var(--font-body);
   font-weight: var(--font-semibold);
   font-size: var(--text-sm);
   text-transform: uppercase;
+  letter-spacing: 0.05em;
   transition: background-color var(--transition-fast);
 }
 
-.orderButton:hover {
-  background-color: var(--color-primary-dark);
-  color: var(--color-white);
+.orderButton:hover,
+.orderButton:focus-visible {
+  background-color: var(--tomo-vermilion-text);
+  color: var(--tomo-washi);
 }
 
 .menuToggle {
@@ -82,7 +106,7 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: var(--color-white);
+  color: var(--tomo-washi);
   font-size: var(--text-xl);
 }
 
@@ -101,7 +125,7 @@
     flex-direction: column;
     justify-content: center;
     gap: var(--space-8);
-    background-color: var(--color-bar);
+    background-color: var(--tomo-indigo);
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition-base), visibility var(--transition-base);
@@ -119,7 +143,8 @@
   }
 
   .navLink {
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
+    min-height: 44px;
   }
 
   .orderButton {

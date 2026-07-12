@@ -1,10 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import CurrentYear from './CurrentYear';
+import { locations } from '@/data/locations';
 import styles from './Footer.module.css';
 
 interface FooterProps {
   variant?: 'default' | 'minimal';
+}
+
+function telHref(phone: string) {
+  return `tel:+1${phone.replace(/\D/g, '')}`;
 }
 
 export default function Footer({ variant = 'default' }: FooterProps) {
@@ -15,10 +20,10 @@ export default function Footer({ variant = 'default' }: FooterProps) {
           <div className={styles.content}>
             <div className={styles.brand}>
               <Image
-                src="/images/logo-2.png"
+                src="/images/logo-tomo-reverse.svg"
                 alt="Tomo Sushi"
                 width={180}
-                height={60}
+                height={35}
               />
               <p className={styles.tagline}>
                 Tomo Sushi will continue doing our best to ensure you feel more
@@ -26,27 +31,36 @@ export default function Footer({ variant = 'default' }: FooterProps) {
               </p>
             </div>
 
+            <div className={styles.locations}>
+              <h3 className={styles.heading}>Locations</h3>
+              <ul className={styles.locationList}>
+                {locations.map((loc) => (
+                  <li key={loc.id}>
+                    <Link href={`/${loc.id}`} className={styles.locationName}>
+                      {loc.name}
+                    </Link>
+                    <p className={styles.address}>{loc.address}</p>
+                    <a href={telHref(loc.phone)} className={styles.phone}>
+                      {loc.phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className={styles.contact}>
               <h3 className={styles.heading}>Contact</h3>
               <p>
                 <a href="mailto:info@tomosushi.ca">info@tomosushi.ca</a>
               </p>
+              <nav className={styles.links} aria-label="Footer navigation">
+                <ul>
+                  <li>
+                    <Link href="/about">About Us</Link>
+                  </li>
+                </ul>
+              </nav>
             </div>
-
-            <nav className={styles.links} aria-label="Footer navigation">
-              <h3 className={styles.heading}>Links</h3>
-              <ul>
-                <li>
-                  <Link href="/richmond-hill">Richmond Hill</Link>
-                </li>
-                <li>
-                  <Link href="/mississauga">Mississauga</Link>
-                </li>
-                <li>
-                  <Link href="/about">About Us</Link>
-                </li>
-              </ul>
-            </nav>
           </div>
         )}
 

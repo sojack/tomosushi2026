@@ -1,17 +1,17 @@
 .footer {
-  background-color: var(--color-bar);
-  color: var(--color-white);
-  padding: var(--space-12) 0 var(--space-6);
+  background-color: var(--tomo-indigo);
+  color: var(--tomo-washi);
+  font-size: var(--text-sm);
+  padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
 }
 
 .minimal {
-  padding: var(--space-6) 0;
+  padding: var(--space-6) clamp(1.25rem, 5vw, 4rem);
 }
 
 .container {
   max-width: var(--container-xl);
   margin: 0 auto;
-  padding: 0 var(--space-6);
 }
 
 .content {
@@ -22,7 +22,7 @@
 
 @media (min-width: 768px) {
   .content {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: 2fr 1.4fr 1fr;
   }
 }
 
@@ -47,36 +47,62 @@
 }
 
 .tagline {
-  color: var(--color-grey);
+  color: var(--tomo-washi-deep);
   font-size: var(--text-sm);
   line-height: 1.6;
   max-width: 400px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .tagline {
+    margin: 0;
+  }
 }
 
 .heading {
+  font-family: var(--font-display);
   font-size: var(--text-lg);
   margin-bottom: var(--space-4);
-  color: var(--color-white);
+  color: var(--tomo-washi);
 }
 
-.contact,
-.links {
+.locations,
+.contact {
   text-align: center;
 }
 
 @media (min-width: 768px) {
-  .contact,
-  .links {
+  .locations,
+  .contact {
     text-align: left;
   }
 }
 
-.contact a {
-  color: var(--color-grey);
+.locationList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
-.contact a:hover {
-  color: var(--color-primary-light);
+.locationName {
+  display: inline-block;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: var(--text-xs);
+}
+
+.address {
+  margin-top: var(--space-1);
+  color: var(--tomo-washi-deep);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.phone {
+  display: inline-block;
+  margin-top: var(--space-1);
 }
 
 .links ul {
@@ -85,21 +111,24 @@
   gap: var(--space-2);
 }
 
-.links a {
-  color: var(--color-grey);
-  font-size: var(--text-sm);
-  transition: color var(--transition-fast);
+.content a {
+  color: var(--tomo-washi);
+  text-decoration: underline;
+  text-decoration-color: var(--tomo-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
-.links a:hover {
-  color: var(--color-primary-light);
+.content a:hover,
+.content a:focus-visible {
+  color: var(--tomo-washi);
 }
 
 .copyright {
   text-align: center;
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-grey-dark);
-  color: var(--color-grey);
+  border-top: 1px solid var(--tomo-ink-soft);
+  color: var(--tomo-washi-deep);
   font-size: var(--text-sm);
 }
 

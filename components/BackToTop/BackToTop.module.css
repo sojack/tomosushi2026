@@ -4,29 +4,25 @@
   right: 2rem;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 3px;
   border: none;
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  background-color: var(--tomo-vermilion);
+  color: #fff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
-  z-index: 50;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease,
+    background-color var(--transition-fast);
+  z-index: var(--z-dropdown);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .backToTop:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--tomo-vermilion-text);
   transform: translateY(-2px);
-}
-
-.backToTop:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
 }
 
 .visible {
