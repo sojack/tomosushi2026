@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
-import { Open_Sans, Montserrat } from "next/font/google";
+import { Cormorant_Garamond, Inter, Shippori_Mincho } from "next/font/google";
 import { OrganizationStructuredData } from "@/components/StructuredData";
 import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
-const openSans = Open_Sans({
-  variable: "--font-body",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const montserrat = Montserrat({
-  variable: "--font-heading",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
+});
+
+const shippori = Shippori_Mincho({
+  variable: "--font-shippori",
+  weight: ["500"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -71,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${openSans.variable} ${montserrat.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${inter.variable} ${shippori.variable}`}>
       <body>
         <OrganizationStructuredData />
         <a href="#main-content" className="skip-link">

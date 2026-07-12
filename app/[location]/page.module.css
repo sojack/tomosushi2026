@@ -1,3 +1,13 @@
+/* Temporary hero wrapper (video removed); Task 5 rebuilds this hero. */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--tomo-ink);
+  padding: var(--space-8) var(--space-4);
+}
+
 .heroContent {
   display: flex;
   flex-direction: column;

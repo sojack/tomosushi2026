@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import VideoBackground from '@/components/VideoBackground';
 import LocationCard from '@/components/LocationCard';
 import { locations } from '@/data/locations';
 import styles from './page.module.css';
@@ -7,10 +6,7 @@ import styles from './page.module.css';
 export default function HomePage() {
   return (
     <main id="main-content">
-      <VideoBackground
-        videoSrc="/videos/hero.mp4"
-        posterSrc="/images/video-1-poster.jpg"
-      >
+      <div className={styles.hero}>
         <div className={styles.heroContent}>
           <Image
             src="/images/tomo.png"
@@ -45,7 +41,7 @@ export default function HomePage() {
             className={styles.homepageNotice}
           />
         </div>
-      </VideoBackground>
+      </div>
     </main>
   );
 }

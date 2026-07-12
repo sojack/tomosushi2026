@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import VideoBackground from '@/components/VideoBackground';
 import { BreadcrumbStructuredData } from '@/components/StructuredData';
 import { getLocation, locations } from '@/data/locations';
 import styles from './page.module.css';
@@ -48,10 +47,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
       { name: location.name, href: `/${location.id}` },
     ]} />
     <main id="main-content">
-      <VideoBackground
-        videoSrc="/videos/hero.mp4"
-        posterSrc="/images/video-1-poster.jpg"
-      >
+      <div className={styles.hero}>
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>Tomo Sushi</h1>
           <p className={styles.heroLocation}>{location.name}</p>
@@ -78,7 +74,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
             </a>
           </div>
         </div>
-      </VideoBackground>
+      </div>
 
       <section className={styles.infoSection}>
         <div className={styles.container}>

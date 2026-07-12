@@ -4,35 +4,38 @@
  */
 
 :root {
-  /* Primary Colors */
-  --color-primary: #d32f2f;
-  --color-primary-light: #ff6659;
-  --color-primary-dark: #9a0007;
-
-  /* Secondary Colors */
-  --color-secondary: #0eff1f;
-  --color-secondary-light: #72ff60;
-  --color-secondary-dark: #00ca00;
-
-  /* Neutral Colors */
-  --color-black: #3e3d3d;
-  --color-grey: #efefef;
-  --color-grey-dark: #666666;
-  --color-grey-darker: #484848;
-  --color-bar: #333333;
-  --color-white: #ffffff;
+  /* Ukiyo-e Palette */
+  --tomo-washi: #F6F1E5;
+  --tomo-washi-deep: #EFE7D6;
+  --tomo-ink: #1C1A17;
+  --tomo-ink-soft: #55503F;
+  --tomo-indigo: #233047;
+  --tomo-vermilion: #C9342A;      /* large accents, buttons, seals */
+  --tomo-vermilion-text: #B02E25; /* vermilion at text sizes */
+  --tomo-gold: #B08D46;           /* ornament only - never text */
+  --tomo-gold-text: #7A5F26;      /* prices */
 
   /* Semantic Colors */
-  --color-background: #cccccc;
+  --color-primary: var(--tomo-vermilion);
+  --color-primary-dark: var(--tomo-vermilion-text);
+  --color-background: var(--tomo-washi);
   --color-surface: #ffffff;
-  --color-text: #000000;
-  --color-text-light: #666666;
-  --color-error: #ff3535;
-  --color-warning: #ffc500;
+  --color-text: var(--tomo-ink);
+  --color-text-light: var(--tomo-ink-soft);
+  --color-error: #B02E25;
+  --color-warning: #7A5F26;
+  --color-white: #ffffff;
+  --color-grey: var(--tomo-washi-deep);
+  --color-grey-dark: var(--tomo-ink-soft);
+  --color-grey-darker: var(--tomo-ink);
+  --color-bar: var(--tomo-indigo);
+  --color-black: var(--tomo-ink);
 
-  /* Typography */
-  --font-body: 'Open Sans', sans-serif;
-  --font-heading: 'Montserrat', sans-serif;
+  /* Typography (families come from next/font variables set on <html>) */
+  --font-display: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-kanji: var(--font-shippori), 'Hiragino Mincho ProN', serif;
+  --font-heading: var(--font-display);
 
   /* Font Sizes */
   --text-xs: 0.75rem;    /* 12px */

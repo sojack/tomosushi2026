@@ -56,7 +56,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: var(--font-bold);
+  font-weight: var(--font-semibold);
   line-height: 1.2;
   color: var(--color-text);
 }
@@ -68,6 +68,8 @@ h4 { font-size: var(--text-xl); }
 h5 { font-size: var(--text-lg); }
 h6 { font-size: var(--text-base); }
 
+h2 { color: var(--tomo-indigo); }
+
 p {
   margin-bottom: var(--space-4);
 }
@@ -77,17 +79,17 @@ p:last-child {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--tomo-vermilion-text);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--color-primary-dark);
+  color: var(--tomo-ink);
 }
 
-a:focus-visible {
-  outline: 2px solid var(--color-primary);
+:focus-visible {
+  outline: 2px solid var(--tomo-vermilion);
   outline-offset: 2px;
 }
 
@@ -252,4 +254,71 @@ main {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-grey-darker);
+}
+
+/* ==========================================
+   Ukiyo-e Motif Utilities
+   ========================================== */
+
+.seigaiha {
+  background-color: var(--tomo-washi);
+  background-image: radial-gradient(circle at 50% 0, transparent 34%, rgba(35,48,71,.13) 35%, transparent 36%, transparent 54%, rgba(35,48,71,.13) 55%, transparent 56%, transparent 74%, rgba(35,48,71,.13) 75%, transparent 76%);
+  background-size: 90px 45px;
+}
+
+.hanko {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  background: var(--tomo-vermilion);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tomo-washi);
+  font-family: var(--font-kanji);
+  font-size: 1.2rem;
+}
+
+.kin-dash {
+  border: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--tomo-gold) 0 14px, transparent 14px 22px);
+}
+
+.frame {
+  border: 6px solid #fff;
+  box-shadow: 0 6px 20px rgba(35, 48, 71, 0.25);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+.section-head h1,
+.section-head h2 {
+  font-size: var(--text-3xl);
+  color: var(--tomo-indigo);
+}
+.section-head .kanji-accent { font-size: 1rem; }
+.section-head::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background: repeating-linear-gradient(90deg, var(--tomo-gold) 0 14px, transparent 14px 22px);
+}
+
+.kanji-accent {
+  font-family: var(--font-kanji);
+  color: var(--tomo-vermilion);
+}
+
+.overline {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--tomo-vermilion-text);
 }
