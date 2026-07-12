@@ -1,40 +1,23 @@
-.icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: var(--font-bold);
-  border-radius: var(--radius-sm);
+.tags {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
 }
 
-.small {
-  font-size: var(--text-xs);
-  padding: 2px 4px;
-  min-width: 20px;
+.tag {
+  display: inline-block;
+  font-size: 0.625rem;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2c5e2e;
+  border: 1px solid rgba(44, 94, 46, 0.4);
+  padding: 2px 7px;
+  border-radius: 2px;
 }
 
-.medium {
-  font-size: var(--text-sm);
-  padding: 3px 6px;
-  min-width: 24px;
-}
-
-.vegetarian {
-  background-color: #4caf50;
-  color: var(--color-white);
-}
-
-.glutenFree {
-  background-color: #ff9800;
-  color: var(--color-white);
-}
-
-.spicy {
-  background-color: #e53935;
-  color: var(--color-white);
-}
-
-.iconGroup {
-  display: inline-flex;
-  gap: var(--space-1);
-  margin-left: var(--space-2);
+.tagSpicy {
+  color: var(--tomo-vermilion-text);
+  border-color: rgba(201, 52, 42, 0.4);
 }

@@ -3,37 +3,43 @@
   right: var(--space-5);
   bottom: var(--space-5);
   z-index: var(--z-fixed);
+  min-height: 44px;
   padding: var(--space-3) var(--space-5);
-  background-color: var(--color-primary-dark);
-  color: var(--color-white);
-  border-radius: var(--radius-md);
+  background-color: var(--tomo-vermilion);
+  color: var(--tomo-washi);
+  border-radius: 3px;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
   font-weight: var(--font-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   box-shadow: var(--shadow-lg);
   cursor: pointer;
   transition: background-color var(--transition-fast);
 }
 
 .toggleButton:hover {
-  background-color: var(--color-primary);
+  background-color: var(--tomo-vermilion-text);
 }
 
 .nav {
   position: fixed;
   right: var(--space-5);
-  bottom: calc(var(--space-5) + 50px);
+  bottom: calc(var(--space-5) + 56px);
   z-index: var(--z-fixed);
   width: 100%;
   max-width: 280px;
   max-height: 70vh;
-  padding: var(--space-2);
-  background-color: var(--color-primary-dark);
-  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  background-color: var(--tomo-indigo);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-floating);
   overflow-y: auto;
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: opacity var(--transition-base), visibility var(--transition-base), transform var(--transition-base);
+  transition: opacity var(--transition-base), visibility var(--transition-base),
+    transform var(--transition-base);
 }
 
 .nav.open {
@@ -49,27 +55,33 @@
 }
 
 .link {
-  display: block;
-  padding: var(--space-4);
-  background-color: var(--color-white);
-  color: var(--color-primary-dark);
-  text-align: center;
-  font-family: var(--font-heading);
-  font-weight: var(--font-medium);
-  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid rgba(246, 241, 229, 0.3);
+  border-radius: 3px;
+  background-color: transparent;
+  color: var(--tomo-washi);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .link:hover {
-  background-color: var(--color-grey-dark);
-  color: var(--color-white);
+  background-color: var(--tomo-washi);
+  color: var(--tomo-indigo);
 }
 
 .overlay {
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-fixed) - 1);
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: rgba(28, 26, 23, 0.4);
 }
 
 /* Hide on larger screens */

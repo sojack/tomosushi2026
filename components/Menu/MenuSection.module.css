@@ -3,75 +3,79 @@
 }
 
 .header {
-  text-align: center;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
 }
 
 .title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-display);
   font-size: var(--text-3xl);
-  color: var(--color-white);
-  background-color: var(--color-grey-dark);
-  padding: var(--space-4);
+  color: var(--tomo-indigo);
   margin: 0 0 var(--space-4);
 }
 
+.title::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background: repeating-linear-gradient(90deg, var(--tomo-gold) 0 14px, transparent 14px 22px);
+}
+
 .description {
-  max-width: 600px;
-  margin: 0 auto;
-  color: var(--color-text);
+  max-width: 42em;
+  color: var(--tomo-ink-soft);
   line-height: 1.6;
 }
 
 .note {
   font-size: var(--text-sm);
-  color: var(--color-text-light);
+  color: var(--tomo-ink-soft);
   font-style: italic;
   margin: var(--space-2) 0 0;
+  max-width: 42em;
 }
 
 .subcategory,
 .subcategorySection {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-8);
 }
 
 .subcategoryTitle {
-  font-size: var(--text-xl);
-  color: var(--color-white);
-  background-color: var(--color-primary);
-  padding: var(--space-2) var(--space-4);
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  color: var(--tomo-ink);
   margin: 0 0 var(--space-2);
 }
 
+.subcategoryTitle::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background: repeating-linear-gradient(90deg, var(--tomo-gold) 0 14px, transparent 14px 22px);
+  opacity: 0.7;
+}
+
 .subcategoryNote {
-  text-align: center;
-  font-size: var(--text-base);
-  color: var(--color-text);
+  font-size: var(--text-sm);
+  color: var(--tomo-ink-soft);
+  line-height: 1.6;
   margin: 0 0 var(--space-4);
+  max-width: 42em;
 }
 
 .items {
-  padding: 0 var(--space-4);
+  display: flex;
+  flex-direction: column;
 }
 
-.items.grid {
-  display: grid;
-  gap: var(--space-4);
-}
-
-@media (min-width: 640px) {
-  .items.grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .items.grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
+.items.grid,
 .items.list {
-  max-width: 900px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
 }

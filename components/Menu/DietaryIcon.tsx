@@ -3,56 +3,40 @@ import styles from './DietaryIcon.module.css';
 
 interface DietaryIconProps {
   flag: DietaryFlag;
-  size?: 'small' | 'medium';
 }
 
-const iconConfig: Record<
-  DietaryFlag,
-  { label: string; abbrev: string; className: string }
-> = {
+const flagConfig: Record<DietaryFlag, { label: string; className: string }> = {
   vegetarian: {
     label: 'Vegetarian',
-    abbrev: 'V',
-    className: styles.vegetarian,
+    className: styles.tag,
   },
   'gluten-free': {
-    label: 'Gluten-Free',
-    abbrev: 'GF',
-    className: styles.glutenFree,
+    label: 'Gluten-free',
+    className: styles.tag,
   },
   spicy: {
     label: 'Spicy',
-    abbrev: 'S',
-    className: styles.spicy,
+    className: `${styles.tag} ${styles.tagSpicy}`,
   },
 };
 
-export default function DietaryIcon({ flag, size = 'small' }: DietaryIconProps) {
-  const config = iconConfig[flag];
+export default function DietaryIcon({ flag }: DietaryIconProps) {
+  const config = flagConfig[flag];
 
-  return (
-    <span
-      className={`${styles.icon} ${config.className} ${styles[size]}`}
-      title={config.label}
-      aria-label={config.label}
-    >
-      {config.abbrev}
-    </span>
-  );
+  return <span className={config.className}>{config.label}</span>;
 }
 
 interface DietaryIconsProps {
   flags?: DietaryFlag[];
-  size?: 'small' | 'medium';
 }
 
-export function DietaryIcons({ flags, size = 'small' }: DietaryIconsProps) {
+export function DietaryIcons({ flags }: DietaryIconsProps) {
   if (!flags || flags.length === 0) return null;
 
   return (
-    <span className={styles.iconGroup}>
+    <span className={styles.tags}>
       {flags.map((flag) => (
-        <DietaryIcon key={flag} flag={flag} size={size} />
+        <DietaryIcon key={flag} flag={flag} />
       ))}
     </span>
   );
