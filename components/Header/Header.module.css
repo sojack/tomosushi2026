@@ -72,6 +72,12 @@
   text-underline-offset: 4px;
 }
 
+.navDivider {
+  width: 1px;
+  height: 1.25em;
+  background: rgba(246, 241, 229, 0.35);
+}
+
 .orderButton {
   display: inline-flex;
   align-items: center;
@@ -135,6 +141,11 @@
   .navList {
     flex-direction: column;
     gap: var(--space-6);
+  }
+
+  .navDivider {
+    width: 2.5rem;
+    height: 1px;
   }
 
   .navLink {

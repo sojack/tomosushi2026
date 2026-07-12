@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import type { Location } from '@/data/types';
+import { locations } from '@/data/locations';
 import MobileMenuToggle from './MobileMenuToggle';
 import styles from './Header.module.css';
 
@@ -14,6 +15,15 @@ interface HeaderProps {
 export default function Header({ location }: HeaderProps) {
   const pathname = usePathname();
   const basePath = location ? `/${location.id}` : '';
+  const otherLocation = location
+    ? locations.find((l) => l.id !== location.id)
+    : undefined;
+  const otherHref =
+    otherLocation && pathname.startsWith(basePath)
+      ? `/${otherLocation.id}${pathname.slice(basePath.length)}`
+      : otherLocation
+        ? `/${otherLocation.id}`
+        : undefined;
 
   const navItems = location
     ? [
@@ -56,6 +66,20 @@ export default function Header({ location }: HeaderProps) {
                 </li>
               );
             })}
+            {otherLocation && otherHref && (
+              <>
+                <li aria-hidden="true" className={styles.navDivider} />
+                <li>
+                  <Link
+                    href={otherHref}
+                    className={styles.navLink}
+                    aria-label={`Switch to the ${otherLocation.name} location`}
+                  >
+                    {otherLocation.name}&nbsp;<span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              </>
+            )}
           </ul>
           {location && (
             <a
