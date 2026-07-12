@@ -38,8 +38,8 @@ export default function HomePage() {
         </div>
         <div className={styles.heroPhoto}>
           <Image
-            src="/images/gallery/1.jpg"
-            alt="Signature sashimi platter at Tomo Sushi"
+            src="/images/menu/app/019-SashimiAppetizer.jpg"
+            alt="Sashimi platter at Tomo Sushi"
             width={560}
             height={373}
             priority
