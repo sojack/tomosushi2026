@@ -21,7 +21,7 @@ export default function PhotoDialog({ src, alt, name }: PhotoDialogProps) {
         aria-label={`View larger photo of ${name}`}
         onClick={() => dialogRef.current?.showModal()}
       >
-        <Image src={src} alt="" width={64} height={64} className={styles.thumb} />
+        <Image src={src} alt="" width={128} height={128} className={styles.thumb} />
       </button>
       <dialog
         ref={dialogRef}
@@ -32,7 +32,7 @@ export default function PhotoDialog({ src, alt, name }: PhotoDialogProps) {
         }}
       >
         <figure className={styles.figure}>
-          <Image src={src} alt={alt} width={640} height={480} className={styles.large} />
+          <Image src={src} alt={alt} width={1024} height={768} className={styles.large} />
           <figcaption className={styles.caption}>
             <span>{name}</span>
             <button

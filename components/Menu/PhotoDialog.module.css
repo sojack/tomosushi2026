@@ -3,7 +3,7 @@
   padding: 0;
   background: none;
   cursor: pointer;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   flex-shrink: 0;
   align-self: flex-start;
   line-height: 0;
@@ -13,17 +13,25 @@
 }
 
 .thumb {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-full);
+  width: 128px;
+  height: 128px;
+  border-radius: var(--radius-md);
   object-fit: cover;
+}
+
+@media (max-width: 480px) {
+  .thumb {
+    width: 88px;
+    height: 88px;
+  }
 }
 
 .dialog {
   border: 0;
   padding: 0;
   background: transparent;
-  max-width: min(92vw, 660px);
+  width: min(94vw, 960px);
+  max-width: none;
   margin: auto;
 }
 .dialog::backdrop {
