@@ -21,7 +21,7 @@ export default function AboutPage() {
         { name: 'Home', href: '/' },
         { name: 'About', href: '/about' },
       ]} />
-      <Header variant="solid" />
+      <Header />
       <main id="main-content" className={styles.aboutPage}>
         <header className={styles.header}>
           <div className={styles.headerContent}>

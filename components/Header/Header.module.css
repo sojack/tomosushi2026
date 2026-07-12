@@ -10,11 +10,6 @@
   background: var(--tomo-indigo);
 }
 
-.transparent {
-  /* var(--tomo-indigo) at partial opacity, for use over hero imagery */
-  background: rgba(35, 48, 71, 0.62);
-}
-
 .container {
   display: flex;
   align-items: center;

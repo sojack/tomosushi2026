@@ -9,10 +9,9 @@ import styles from './Header.module.css';
 
 interface HeaderProps {
   location?: Location;
-  variant?: 'transparent' | 'solid';
 }
 
-export default function Header({ location, variant = 'solid' }: HeaderProps) {
+export default function Header({ location }: HeaderProps) {
   const pathname = usePathname();
   const basePath = location ? `/${location.id}` : '';
 
@@ -29,7 +28,7 @@ export default function Header({ location, variant = 'solid' }: HeaderProps) {
       ];
 
   return (
-    <header className={`${styles.header} ${styles[variant]}`}>
+    <header className={`${styles.header} ${styles.solid}`}>
       <div className={styles.container}>
         <Link href={basePath || '/'} className={styles.logo}>
           <Image
